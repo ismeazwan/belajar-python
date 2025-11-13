@@ -1,0 +1,110 @@
+Tentu. Ini adalah alur kerja yang paling umum dan komprehensif.
+
+Berikut adalah langkah-langkah lengkap untuk **Proyek Baru** menggunakan Git lokal dan langsung didorong (push) ke GitHub.
+
+-----
+
+### 💻 Langkah 1: Di Komputer Lokal (Inisialisasi Proyek)
+
+Langkah-langkah ini Anda lakukan di **Terminal ZED**.
+
+1.  **Buat Folder Proyek Baru**
+
+    ```bash
+    mkdir NamaProyekBaru
+    ```
+
+2.  **Masuk ke Folder Tersebut**
+
+    ```bash
+    cd NamaProyekBaru
+    ```
+
+3.  **Inisialisasi Git**
+    Ini menciptakan repositori *lokal* (folder `.git` yang tersembunyi).
+
+    ```bash
+    git init
+    ```
+
+4.  **Ganti Nama Branch Utama (Praktik Terbaik)**
+
+    ```bash
+    git branch -M main
+    ```
+
+5.  **Buat File Pertama Anda**
+    Git tidak bisa menyimpan "kekosongan". Anda perlu setidaknya satu file untuk di-commit. Anda bisa membuatnya di ZED atau lewat terminal.
+    *Contoh:* Buat file `README.md`
+
+    ```bash
+    # (Anda bisa skip ini jika Anda membuat file langsung di editor ZED)
+    echo "# Proyek Baru Saya" > README.md
+    ```
+
+6.  **Tambahkan File ke Staging Area**
+
+    ```bash
+    git add .
+    ```
+
+7.  **Buat Commit Pertama Anda**
+    Simpan "foto" (snapshot) pertama Anda secara lokal.
+
+    ```bash
+    git commit -m "Initial commit"
+    ```
+
+    *Pada titik ini, Anda sudah selesai dengan Pilihan 2. Sekarang kita lanjutkan untuk Pilihan 3.*
+
+-----
+
+### ☁️ Langkah 2: Di Website GitHub (Buat Repositori Kosong)
+
+Buka browser Anda dan pergi ke [GitHub.com](https://github.com/).
+
+1.  Login ke akun Anda.
+2.  Klik ikon **`+`** di pojok kanan atas, lalu pilih **"New repository"**.
+3.  Beri nama repositori Anda (misal: `NamaProyekBaru`).
+4.  **SANGAT PENTING:** **JANGAN** centang kotak "Add a README file", "Add .gitignore", atau "Choose a license". Kita perlu repositori ini **kosong** agar bisa menerima *push* dari proyek lokal Anda.
+5.  Klik tombol hijau **"Create repository"**.
+
+-----
+
+### 🚀 Langkah 3: Hubungkan & Push (Kembali ke Terminal)
+
+Setelah Anda membuat repositori di Langkah 2, GitHub akan menampilkan halaman baru. Cari bagian yang bertuliskan:
+**"…or push an existing repository from the command line"**
+
+GitHub memberi Anda dua perintah yang Anda butuhkan:
+
+1.  **Hubungkan Lokal Anda ke GitHub**
+    Salin-tempel perintah `git remote add` dari halaman GitHub. Perintah ini memberi tahu Git lokal Anda di mana "rumah" (origin) di internet.
+
+    ```bash
+    git remote add origin https://github.com/USERNAME_ANDA/NamaProyekBaru.git
+    ```
+
+    *(Ganti URL tersebut dengan URL yang diberikan GitHub)*
+
+2.  **Dorong (Push) Commit Anda ke GitHub**
+    Salin-tempel perintah `git push` dari halaman GitHub. Ini adalah *push* pertama kali.
+
+    ```bash
+    git push -u origin main
+    ```
+
+      * Perintah `-u` hanya perlu **satu kali**. Ini mengatur `main` lokal Anda untuk secara otomatis melacak `origin/main` di GitHub.
+
+Selesai\! Sekarang, jika Anda me-refresh halaman GitHub Anda, semua file Anda akan muncul di sana.
+
+-----
+
+### Alur Kerja Selanjutnya
+
+Untuk semua perubahan di masa depan pada proyek ini, siklus Anda jauh lebih sederhana:
+
+1.  Edit kode Anda.
+2.  `git add .`
+3.  `git commit -m "Pesan commit baru"`
+4.  `git push origin main` (Anda tidak perlu `-u` lagi)

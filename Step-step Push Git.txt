@@ -1,0 +1,76 @@
+Tentu. Berikut adalah langkah-langkah lengkap untuk menggunakan Git secara lokal saja (Pilihan 2) untuk folder proyek baru Anda.
+
+-----
+
+### 1\. Buat Folder Proyek Baru
+
+Lakukan ini seperti biasa. Anda bisa menggunakan File Explorer atau terminal.
+
+  * **Via terminal:**
+    ```bash
+    mkdir NamaProyekBaru
+    ```
+
+### 2\. Masuk ke Folder Tersebut
+
+Semua perintah Git harus dijalankan *dari dalam* folder proyek Anda.
+
+  * **Via terminal:**
+    ```bash
+    cd NamaProyekBaru
+    ```
+
+### 3\. Inisialisasi Git
+
+Ini adalah perintah yang "mengubah" folder biasa Anda menjadi repositori Git lokal. Ini hanya perlu dilakukan **satu kali** per proyek.
+
+```bash
+git init
+```
+
+### 4\. Atur Branch Utama (Penting)
+
+Ini adalah praktik terbaik untuk mengganti nama *branch* (cabang) default dari `master` menjadi `main`.
+
+```bash
+git branch -M main
+```
+
+### 5\. Buat atau Edit File Anda
+
+Sekarang, mulailah bekerja. Buat file `.py`, `.txt`, atau apa pun yang Anda butuhkan di dalam folder `NamaProyekBaru`.
+
+### 6\. Tambahkan File ke "Staging Area"
+
+Setelah Anda membuat beberapa perubahan, beri tahu Git file mana yang ingin Anda simpan.
+
+```bash
+git add .
+```
+
+*(Tanda `.` berarti "tambahkan semua file dan perubahan di folder ini")*
+
+### 7\. Buat "Commit" (Simpan Perubahan)
+
+Ini adalah langkah "menyimpan" pekerjaan Anda. Ini membuat *snapshot* (foto) permanen dari file Anda di riwayat Git lokal.
+
+```bash
+git commit -m "Tulis pesan yang jelas di sini"
+```
+
+*Contoh: `git commit -m "Initial commit: Menambahkan file program utama"`*
+
+-----
+
+### Alur Kerja Selanjutnya
+
+Itu saja untuk *setup*. Sekarang, alur kerja Anda sehari-hari di proyek ini adalah:
+
+1.  **Bekerja:** Edit file, buat file baru.
+2.  **Simpan:** Jika Anda sudah selesai dengan satu tugas, ulangi **Langkah 6** dan **Langkah 7**.
+    ```bash
+    git add .
+    git commit -m "Pesan baru, misal: 'Memperbaiki bug di fungsi login'"
+    ```
+
+Anda hanya perlu mengulang-ulang Langkah 6 dan 7. Proyek Anda sekarang memiliki riwayat versi lengkap, semuanya tersimpan di komputer Anda, dan Anda **tidak pernah** perlu menjalankan `git push` atau `git remote`.

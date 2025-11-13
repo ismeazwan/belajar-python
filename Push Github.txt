@@ -1,0 +1,9 @@
+Ringkasan Siklus Kerja
+Jadi, siklus kerja harian Anda adalah:
+
+1. Buat/edit kode.
+2. Jalankan (git add .)
+3. Jalankan (git commit -m "Pesan baru")
+4. Jalankan (git push origin main)
+
+Itu saja!
